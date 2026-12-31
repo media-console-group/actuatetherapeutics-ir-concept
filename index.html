@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Actuate Therapeutics, Inc. (Nasdaq: ACTU) | Investor Relations Concept</title>
+<meta name="description" content="An independent design concept for the Actuate Therapeutics (Nasdaq: ACTU) investor relations page. Not affiliated with Actuate Therapeutics, Inc.; the official IR site is https://actuatetherapeutics.com/investors/.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@400..800&amp;family=Barlow:wght@400;500;600;700&amp;family=Sometype+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* mc:tokens */
+:root{
+  /* palette.mjs --brand "#0a2a5f,#78fac3" --strategy restrained  (restrained)
+     accent   #78fac3 oklch(0.897 0.140 163.5)
+     deep     #0a2a5f oklch(0.298 0.102 260.2)
+     measured: white on --accent-ink 6.76:1, --accent-ink on --paper 6.57:1, --text-mid on --tint 5.65:1 */
+  --H: 260.2; --Hn: 260.2;
+  --accent:        oklch(0.897 0.140 163.5); /* bright: fills on light stock; text only on dark where --check proves >= 4.5; real */
+  --accent-lo:     oklch(0.897 0.140 163.5 / 0.14);
+  --accent-lt:     oklch(0.86 0.112 163.5); /* bright accent ON dark surfaces */
+  --accent-ink:    oklch(0.46 0.098 163.5); /* TEXT, links, primary-button background */
+  --accent-ink-d:  oklch(0.40 0.085 163.5); /* hover */
+  --ink:           oklch(0.26 0.030 260.2); /* headings */
+  --deep:          oklch(0.215 0.055 260.2); /* permanently dark band */
+  --paper:         oklch(0.99 0.004 260.2);
+  --card:          oklch(0.996 0.001 260.2);
+  --tint:          oklch(0.965 0.016 260.2); /* .sec-tint band, concept note, card interiors */
+  --tint-2:        oklch(0.91 0.035 260.2); /* borders, ghost outlines, the darker of two light bands */
+  --text:          oklch(0.31 0.030 260.2);
+  --text-mid:      oklch(0.49 0.030 260.2);
+  --line:          oklch(0.30 0.010 260.2 / 0.13);
+  --line-d:        oklch(0.98 0.009 260.2 / 0.14);
+  /* surface-slot defaults (foundation surface block); retune in surface.css */
+  --sheet-edge:    oklch(0.40 0.085 163.5 / 0.26);
+  --blind:         oklch(1.00 0.000 0 / 0.5);
+  --blind-k:       oklch(1.00 0.000 0 / 0.85);
+  --sheet-neg:     oklch(0.98 0.009 260.2 / 0.05);
+  --serif:         'Besley', system-ui, sans-serif;
+  --sans:          'Barlow', system-ui, sans-serif;
+  --mono:          'Sometype Mono', ui-monospace, monospace;
+  --wrap: 1140px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* mc:substrate 9576b9be1505 */
+/* mediaconsole substrate: inlined by scripts/scaffold.mjs, identical on every page. Never edit or retype it;
+   override in page/layer.css or page/surface.css (both load after it). Band: all. Hue-parametric: colours are
+   tokens or oklch(... var(--Hn)). Integrity: opaque nav, content visible without JS, print and forced-colors safe. */
+:where(:root){--wrap:1140px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,svg{display:block;max-width:100%} button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-lt);color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
+.sec-dark :focus-visible,.snapshot :focus-visible,footer :focus-visible{outline-color:var(--accent-lt)}
+.wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85rem;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+.concept-note{background:var(--tint);color:var(--accent-ink-d);font-size:.78rem;text-align:center;padding:8px 16px;position:relative;z-index:101}
+.concept-note a{color:inherit;font-weight:600;text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.35rem,5.3vw,4rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:clamp(1.15rem,2vw,1.4rem)}
+p{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.55;color:var(--text-mid)}
+/* four house buttons: primary + ghost on light stock, primary-light + ghost-light on dark stock.
+   Text on dark uses --accent-lt, never --accent (D16: --accent may be a mid-L real brand colour; it is a fill). */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;background:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)} .btn .arw{font-family:var(--mono);transition:transform .2s var(--ease)} .btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent-ink);color:#fff} .btn-primary:hover{background:var(--accent-ink-d)}
+.btn-ghost{border-color:var(--tint-2);color:var(--accent-ink)} .btn-ghost:hover{background:var(--tint);border-color:var(--accent-ink)}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(0.98 0.01 var(--Hn)/.4);color:#fff} .btn-ghost-light:hover{background:oklch(0.98 0.01 var(--Hn)/.1)}
+/* nav: opaque by rule (no translucency, no blur); markup is emitted by scaffold.mjs from page.json */
+.site-nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.site-nav.scrolled{box-shadow:0 6px 24px oklch(0.3 0.02 var(--Hn)/.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:26px;width:auto}
+.nav-name{font-family:var(--serif);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.nav-tick{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--text-mid);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a:not(.btn){font-size:.86rem;font-weight:500;color:var(--text-mid);transition:color .2s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--accent-ink)}
+.nav-links a.active{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none}
+.nav-burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* bands: FLAT FILLS, the floor only; page/surface.css must override them (verify FAILs flat pages) */
+main{display:block;overflow-x:clip}   /* a translated reveal or wide motif can never widen the page */
+main>section{padding:clamp(56px,8vw,104px) 0}
+.sec-white{background:var(--paper)} .sec-tint{background:var(--tint)}
+.sec-dark{background:var(--deep);color:oklch(0.9 0.008 var(--Hn))}
+.sec-dark h1,.sec-dark h2,.sec-dark h3{color:#fff} .sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent)}
+.sec-dark .lead{color:oklch(0.86 0.01 var(--Hn))}
+.sec-head{max-width:660px;margin-bottom:clamp(36px,5vw,56px)} .sec-head p{margin-top:14px}
+/* data sits on its own plate: table.fin cells are transparent, never paint a band behind figures */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table.fin{width:100%;border-collapse:collapse;min-width:540px;font-size:.92rem}
+table.fin caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+table.fin th,table.fin td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+table.fin tbody tr:last-child td{border-bottom:none}
+table.fin td.num{font-family:var(--mono);text-align:right;color:var(--ink);font-weight:500}
+table.fin thead th{font-weight:700;color:var(--ink);background:var(--card)}
+footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 28px}
+.fls{padding:32px 0 0;font-size:.78rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn));max-width:98ch} .fls b{color:oklch(0.85 0.01 var(--Hn))}
+.fls a{color:inherit;text-decoration:underline} .fls+.fls{padding-top:14px}
+.market-note{padding-top:18px;margin-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn))}
+/* reveal: hidden only once motion.js has set html.js, so no-JS and JS failure show everything.
+   Direction variants set --reveal-from (components/motion-extra.css); stagger with style="--d:.08s". */
+.reveal{transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:var(--reveal-from,translateY(20px))}
+/* motif pause: motion.js toggles .paused on #hero-motif off-screen, in a hidden tab, or via [data-motif-toggle] */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px 20px;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;box-shadow:0 16px 30px oklch(0.3 0.02 var(--Hn)/.08)}
+  .nav-links.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .nav-links li{width:100%} .nav-links a:not(.btn){display:block;padding:12px 0} .nav-links .btn{margin-top:10px;display:inline-flex}
+}
+@media (max-width:768px){ .footer-links a,.contact-col a{min-height:44px;display:flex;align-items:center} }   /* 44px tap targets; (0,1,1) so layer.css can restyle */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{transition:none} .js .reveal:not(.in){opacity:1;transform:none}
+  .btn:hover{transform:none} [class*="motif"]{animation:none!important} [data-motif-toggle]{display:none}
+}
+/* print (D12): decoration off, every reveal shown, dark bands re-inked dark-on-white (backgrounds may not print).
+   A custom dark band must carry .sec-dark so this, its focus ring and its heading colour all apply. */
+@media print{
+  *,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .site-nav{position:static} .nav-burger,.skip-link,[data-motif-toggle]{display:none!important}
+  .js .reveal:not(.in){opacity:1!important;transform:none!important}
+  .sec-dark,.sec-dark *,.hero,.hero *,.snapshot,.snapshot *,footer,footer *{background-color:transparent!important;color:#111!important;border-color:#bbb!important}
+  .sec-white,.sec-tint,.sec-dark,footer{background-color:#fff!important;border-top:1px solid #bbb}
+  .btn{background:transparent!important;color:#111!important;border-color:#111!important}
+  .table-scroll{overflow:visible;background:#fff!important}
+  main>section{padding:28px 0}
+}
+/* forced colors: the UA repaints every band to Canvas, so bands get a system seam instead */
+@media (forced-colors:active){
+  .sec-white,.sec-tint,.sec-dark,footer{background-image:none;border-top:1px solid CanvasText}
+  .btn{border-color:ButtonText}
+  .nav-burger span{forced-color-adjust:none;background:CanvasText}
+  .table-scroll{border-color:CanvasText}
+}
+/* mc:nav (computed: the listing chip stops fitting beside logo + burger) */
+@media (max-width:332px){.nav-tick{display:none}}
+/* mc:layer */
+/* prospectus: a filed document. numbered sections, hairline rules, tabular figures */
+:root{--navy:oklch(0.296 0.102 260.2);--accent-ink:oklch(0.43 0.13 258);--accent-ink-d:oklch(0.34 0.11 259);--ink:oklch(0.29 0.095 260.2);--deep:oklch(0.262 0.088 260.2)}
+body{font-size:17px}
+h1,h2,h3{font-weight:600}
+h1{font-size:clamp(2.3rem,4.3vw,3.55rem);line-height:1.06}
+h2{font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.12;text-wrap:balance}
+h1{text-wrap:balance}
+h3{font-size:1.12rem;line-height:1.25}
+.nav-inner{height:72px}
+.nav-inner img{height:40px;width:auto}
+.eyebrow{font-size:.74rem}
+.small{font-size:.9rem;color:var(--text-mid)}
+sup.fn{font-family:var(--mono);font-size:.68em;line-height:0;margin-left:2px}
+sup.fn a{color:var(--accent-ink);padding:0 2px;text-decoration:none}
+sup.fn+sup.fn{margin-left:3px}
+.sec-dark sup.fn a{color:var(--accent-lt)}
+.mint sup.fn a{color:var(--navy)}
+
+/* section number: the logo's hexagon */
+.sec-no{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-family:var(--mono);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+.sec-no span{display:grid;place-items:center;width:38px;height:34px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:var(--navy);color:#fff;font-weight:600;letter-spacing:0}
+.sec-no b{font-weight:600}
+.sec-dark .sec-no{color:var(--accent-lt)}
+.sec-dark .sec-no span{background:var(--accent);color:var(--navy)}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:44px;padding-bottom:28px;border-bottom:2px solid var(--ink)}
+.head h2{margin:0}
+.head>p{margin:0;font-size:1.06rem}
+.sec-dark .head{border-bottom-color:var(--accent)}
+
+/* hero */
+section.hero{padding:0;display:grid;grid-template-columns:54fr 46fr;min-height:min(88vh,790px);background:var(--paper)}
+.hero-text{display:flex;justify-content:flex-end;align-items:center;padding:46px 44px 40px 22px}
+.hero-in{width:100%;max-width:600px;margin-right:0}
+.hero h1{margin-bottom:20px}
+.hero .lead{font-size:1.14rem;color:var(--text)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{font-size:.9rem}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:2px solid var(--ink)}
+.proof>div{display:flex;flex-direction:column;padding:14px 16px 0 0}
+.proof>div+div{border-left:1px solid var(--line);padding-left:16px}
+.proof dd{order:1;font-family:var(--serif);font-size:2.3rem;font-weight:600;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.proof dd small{font-size:.55em}
+.proof dt{order:2;font-size:.88rem;line-height:1.35;margin-top:4px}
+.proof .when{order:3;font-family:var(--mono);font-size:.72rem;font-weight:400;color:var(--text-mid);margin-top:8px}
+.hero-art{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--navy);padding:34px 28px}
+#hero-motif{width:100%;max-width:540px;height:auto;overflow:visible}
+.hero-art figcaption{font-size:.82rem;color:oklch(0.87 0.02 260);margin-top:14px;text-align:center}
+.hero-art sup.fn a{color:var(--accent-lt)}
+#hero-motif text{font-family:var(--sans);font-size:21px;font-weight:600;fill:#fff;text-anchor:middle}
+#hero-motif text.sm{font-size:18px;font-weight:500}
+#hero-motif text.on{fill:var(--navy);font-weight:700}
+#hero-motif .lattice path{fill:none;stroke:oklch(0.98 0.02 260/.16);stroke-width:1.5}
+#hero-motif .enzyme path{fill:oklch(0.39 0.11 259);stroke:#fff;stroke-width:2}
+#hero-motif .enzyme text{font-size:30px;font-family:var(--serif)}
+#hero-motif .enzyme text.sm{font-size:18px;font-family:var(--sans)}
+#hero-motif .drug{fill:var(--accent);stroke:var(--navy);stroke-width:4}
+#hero-motif text.drug-t{fill:var(--navy);font-weight:700;font-size:23px}
+#hero-motif .ln{fill:none;stroke-width:4;stroke-linecap:round}
+#hero-motif .quiet .ln{stroke:oklch(0.78 0.03 260);stroke-dasharray:2 10}
+#hero-motif .quiet .bar{stroke:var(--accent);stroke-width:7;stroke-linecap:round;fill:none}
+#hero-motif .quiet circle{fill:none;stroke:oklch(0.78 0.03 260);stroke-width:2;stroke-dasharray:4 6}
+#hero-motif .live .ln{stroke:var(--accent);stroke-dasharray:12 10}
+#hero-motif .live circle{fill:var(--accent)}
+#hero-motif .motif-dock{animation:dock 8s var(--ease) infinite}
+#hero-motif .motif-flow{animation:flow 1.6s linear infinite}
+#hero-motif .motif-pulse{transform-box:fill-box;transform-origin:center;animation:pulse 4s ease-in-out infinite}
+#hero-motif .motif-pulse.b{animation-delay:-2s}
+#hero-motif .motif-quiet .ln,#hero-motif .motif-quiet circle{animation:quiet 8s ease-in-out infinite}
+#hero-motif.paused [class*="motif"],#hero-motif.paused .motif-quiet *{animation-play-state:paused}
+@keyframes dock{0%{transform:translateY(-22px)}22%,90%{transform:translateY(0)}100%{transform:translateY(-22px)}}
+@keyframes flow{to{stroke-dashoffset:-22}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+@keyframes quiet{0%,8%{opacity:1}30%,90%{opacity:.6}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#hero-motif *{animation:none!important}}
+
+/* splits */
+.molecule,.peds{padding:0}
+.split{display:grid;grid-template-columns:1fr 1fr}
+.half{display:flex;align-items:center;padding:clamp(56px,7vw,92px) 0}
+.half-in{width:100%;max-width:570px;padding:0 48px 0 22px}
+.half-in.left{margin-left:auto}
+.half-in.right{margin-right:auto;padding:0 22px 0 48px}
+.half h2{margin-bottom:18px}
+.half p+p{margin-top:14px}
+.field.mint{background:var(--accent);color:var(--navy)}
+.field.mint p,.field.mint dt,.field.mint dd{color:var(--navy)}
+.giant{font-family:var(--serif);font-weight:700;font-size:clamp(5rem,13vw,11rem);line-height:.92;letter-spacing:-.035em;color:var(--navy);font-variant-numeric:tabular-nums}
+.giant small{font-size:.28em;font-weight:500;letter-spacing:0;margin:0 .35em}
+.giant-l{font-size:1.28rem;line-height:1.4;margin-top:18px;font-weight:500}
+.facts{margin-top:36px;border-top:2px solid var(--navy)}
+.facts>div{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid oklch(0.296 0.102 260/.28)}
+.facts dt{font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding-top:3px}
+.facts dd{font-size:.98rem;line-height:1.5}
+.mech{list-style:none;counter-reset:m;margin:24px 0 18px;border-top:1px solid var(--line)}
+.mech li{counter-increment:m;display:block;position:relative;padding:10px 0 10px 46px;border-bottom:1px solid var(--line)}
+.mech li::before{content:"1." counter(m);position:absolute;left:0;top:12px;font-family:var(--mono);font-size:.8rem;color:var(--accent-ink)}
+.mech b{color:var(--ink);font-weight:600}
+
+/* phase 2 */
+.p2 h3{color:#fff}
+.p2-grid{display:grid;grid-template-columns:7fr 5fr;gap:56px}
+.km{display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.km figcaption{display:flex;flex-wrap:wrap;gap:22px;font-size:.92rem;color:#fff}
+.key{display:inline-flex;align-items:center;gap:8px}
+.key i{width:16px;height:16px;background:oklch(0.62 0.07 260)}
+.key.on i{background:var(--accent)}
+.grp h3{font-family:var(--sans);font-size:1rem;font-weight:600;margin-bottom:12px}
+.bar{display:flex;align-items:center;gap:14px;max-width:none;margin-top:8px}
+.bar i{display:block;height:30px;flex:none;background:oklch(0.62 0.07 260);width:calc((100% - 132px) * var(--w))}
+.bar.on i{background:var(--accent)}
+.bar b{font-family:var(--serif);font-size:1.7rem;font-weight:600;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+.bar.on b{color:var(--accent-lt)}
+.src-note{font-size:.82rem;color:oklch(0.83 0.02 260);border-top:1px solid var(--line-d);padding-top:12px}
+.findings{list-style:none;border-top:1px solid var(--line-d)}
+.findings li{padding:18px 0;border-bottom:1px solid var(--line-d)}
+.findings h3{margin-bottom:6px}
+.findings p{font-size:.98rem}
+.also{margin-top:36px;max-width:none;padding-top:22px;border-top:2px solid var(--accent);columns:1}
+
+/* oral */
+.track{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin-bottom:56px}
+.track li{position:relative;padding:28px 18px 0 0;border-top:3px solid var(--ink)}
+.track li::before{content:"";position:absolute;left:0;top:-11px;width:22px;height:19px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:var(--navy)}
+.track li.next{border-top:3px dashed var(--ink)}
+.track li.next::before{background:var(--accent);outline:0}
+.track time{display:block;font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--accent-ink);margin-bottom:6px}
+.track span{display:block;font-size:.93rem;line-height:1.45}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.trio>div{padding:28px 28px 0 0}
+.trio>div+div{border-left:1px solid var(--line);padding-left:28px}
+.trio .num{font-family:var(--serif);font-weight:700;font-size:clamp(3rem,5.6vw,4.8rem);line-height:1;color:var(--ink);letter-spacing:-.025em;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.trio .num small{font-size:.32em;font-weight:500;letter-spacing:0;margin:0 .25em}
+.trio h3{margin-bottom:8px}
+.trio p:last-child{font-size:.97rem}
+
+/* pipeline */
+table.pipe-t{min-width:820px}
+table.pipe-t th,table.pipe-t td{vertical-align:top;padding:15px 16px}
+table.pipe-t tbody th{font-weight:600;color:var(--ink);width:29%}
+table.pipe-t td:nth-child(2){width:24%}
+table.pipe-t td:nth-child(3){white-space:nowrap;width:17%;font-weight:600;color:var(--ink)}
+.stage{display:flex;gap:3px;margin-bottom:7px}
+.stage i{width:30px;height:10px;background:var(--tint-2)}
+.stage.s0 i:nth-child(1){background:linear-gradient(to right,var(--navy) 40%,var(--tint-2) 40%)}
+.stage.s1 i:nth-child(1),.stage.s2 i:nth-child(-n+2){background:var(--navy)}
+.desig{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border-top:2px solid var(--ink)}
+.desig>div{padding:16px 20px 0 0}
+.desig>div+div{border-left:1px solid var(--line);padding-left:20px}
+.desig dt{font-family:var(--serif);font-weight:600;font-size:1.15rem;color:var(--ink);margin-bottom:6px;line-height:1.2}
+.desig dd{font-size:.94rem;line-height:1.45}
+.pipe>.wrap>.small{margin-top:20px}
+
+/* pediatric */
+.peds .field .giant-l{max-width:30ch}
+.cases{list-style:none;margin:22px 0 20px;border-top:1px solid var(--line-d)}
+.cases li{padding:14px 0;border-bottom:1px solid var(--line-d)}
+.peds .half-in{color:oklch(0.91 0.01 260)}
+.peds .field .half-in{color:var(--navy)}
+
+/* people */
+.people{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.people img{width:100%;height:auto;aspect-ratio:272/257}
+.people h3{font-size:1.02rem;margin:12px 0 3px}
+.people p{font-size:.9rem;line-height:1.4;color:var(--text-mid)}
+.boards{display:grid;grid-template-columns:7fr 5fr;gap:56px;margin-top:56px}
+.ruled{list-style:none;border-top:1px solid var(--ink);margin-top:12px}
+.ruled li{padding:9px 0;border-bottom:1px solid var(--line);font-size:.96rem;line-height:1.45}
+.ruled b{color:var(--ink);font-weight:600;margin-right:8px}
+.boards .small{margin-top:10px}
+.sab{margin-top:12px;padding-top:12px;border-top:1px solid var(--ink)}
+blockquote{margin-top:20px;padding:22px 24px;background:var(--navy)}
+blockquote p{font-family:var(--serif);font-size:1.22rem;line-height:1.4;color:#fff}
+blockquote p.by{margin-top:12px;font-family:var(--mono);font-size:.78rem;color:var(--accent-lt)}
+blockquote sup.fn a{color:var(--accent-lt)}
+
+/* investors */
+.docs{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--card);margin-bottom:52px}
+.docs li+li{border-left:1px solid var(--line)}
+.doc{display:block;height:100%;padding:18px 20px;transition:background .2s var(--ease)}
+.doc:hover{background:var(--tint)}
+.doc b{display:block;color:var(--accent-ink);font-family:var(--serif);font-size:1.1rem;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.doc span{display:block;font-family:var(--mono);font-size:.76rem;color:var(--text-mid);margin-top:6px}
+.inv-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px}
+.inv-grid h3{font-size:1.35rem;margin-bottom:14px}
+.table-scroll{background:var(--card)}
+table.money{min-width:440px;font-size:.9rem}
+table.money th,table.money td{padding:12px 10px}
+table.money tbody th{font-weight:500}
+table.money thead th{text-align:right}
+table.money thead th:first-child{text-align:left}
+.money-notes{margin-top:22px}
+.money-notes b{font-family:var(--serif);font-size:1.2rem}
+.money-notes+.small{margin-top:14px}
+.reach{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:44px;border-top:2px solid var(--ink);padding-top:24px}
+.reach h3{font-size:1.15rem;margin-bottom:10px}
+.reach p{margin-bottom:14px}
+.reach a:not(.btn){color:var(--accent-ink);text-decoration:underline}
+.news{list-style:none;border-top:1px solid var(--ink)}
+.news li{padding:13px 0;border-bottom:1px solid var(--line)}
+.news time{display:block;font-family:var(--mono);font-size:.76rem;color:var(--text-mid)}
+.news a{display:block;font-weight:600;color:var(--ink);line-height:1.4;font-size:.98rem;margin-top:3px}
+.news a:hover{color:var(--accent-ink);text-decoration:underline}
+.nw{white-space:nowrap}
+
+/* sources in the footer */
+.src-block{margin-bottom:30px;border-bottom:1px solid var(--line-d);padding-bottom:24px}
+.src-h{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+.sources{columns:2;column-gap:44px;padding-left:22px;font-size:.84rem;line-height:1.5;color:oklch(0.82 0.015 260)}
+.sources li{break-inside:avoid;padding:4px 0}
+.sources a{text-decoration:underline;text-underline-offset:3px}
+.sources .back{text-decoration:none;font-family:var(--mono);padding:0 8px}
+
+@media (max-width:1100px){
+  .people{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  section.hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .hero-text{justify-content:flex-start;padding:36px 22px 40px}
+  .split,.head,.p2-grid,.boards,.inv-grid,.reach{grid-template-columns:minmax(0,1fr);gap:28px}
+  .split{gap:0}
+  .head{gap:14px;margin-bottom:30px}
+  .half{padding:52px 0}
+  .half-in,.half-in.left,.half-in.right{max-width:none;padding:0 22px;margin:0}
+  .peds .field{order:2}
+  .track{grid-template-columns:minmax(0,1fr)}
+  .track li{border-top:0;border-left:0;padding:0 0 20px 38px}
+  .track li.next{border-top:0}
+  .track li::before{top:2px;left:0}
+  .trio,.desig{grid-template-columns:minmax(0,1fr)}
+  .trio>div,.trio>div+div{border-left:0;padding:24px 0 24px;border-bottom:1px solid var(--line)}
+  .desig>div,.desig>div+div{border-left:0;padding:14px 0;border-bottom:1px solid var(--line)}
+  .docs{grid-template-columns:repeat(2,1fr)}
+  .docs li+li{border-left:0}
+  .docs li:nth-child(even){border-left:1px solid var(--line)}
+  .docs li:nth-child(n+3){border-top:1px solid var(--line)}
+  .sources{columns:1}
+  sup.fn a{padding:0 4px}
+}
+@media (max-width:600px){
+  .people{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proof{grid-template-columns:minmax(0,1fr)}
+  .proof>div,.proof>div+div{border-left:0;padding:14px 0;border-bottom:1px solid var(--line)}
+  .facts>div{grid-template-columns:minmax(0,1fr);gap:4px}
+  table.pipe-t{min-width:0}
+  table.pipe-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.pipe-t tbody,table.pipe-t tr,table.pipe-t th,table.pipe-t td{display:block;width:auto!important;border:0}
+  table.pipe-t tr{padding:16px 16px 14px;border-bottom:1px solid var(--line)}
+  table.pipe-t tbody th,table.pipe-t td{padding:0;white-space:normal!important}
+  table.pipe-t tbody th{margin-bottom:6px}
+  table.pipe-t td{margin-top:6px}
+  .stage{margin-bottom:4px}
+  table.money{min-width:0;font-size:.875rem}
+  table.money th,table.money td{padding:10px 6px}
+}
+@media (max-width:900px){
+  .news a,.reach p>a,.sources a,.footer-links a{min-height:44px;display:flex;align-items:center}
+  .sources li{position:relative;padding:0 46px 0 0}
+  .sources .back{position:absolute;right:0;top:0;width:44px;justify-content:center}
+  .concept-note a{display:inline-block;padding:12px 0}
+}
+@media print{.hero-art,.sec-dark,.field.mint{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* design pass: the trial result carries the band */
+.bar i{height:36px}
+.bar b{font-size:2rem}
+.bar.on b{font-size:2.9rem}
+.p2 h2{font-size:clamp(1.9rem,3.6vw,3rem)}
+@media (max-width:600px){.bar b{font-size:1.5rem}.bar.on b{font-size:1.9rem}.bar i{height:30px}}
+
+footer .fls,footer .market-note{color:oklch(0.74 0.012 260)}
+/* mc:surface */
+/* the sheet of a filed document: paired margin rules, a blind ledger on tinted stock, negative ruling on navy */
+:root{--sheet-edge:oklch(0.296 0.102 260/.22);--blind:oklch(1 0 0/.55);--blind-k:oklch(1 0 0/.9);--sheet-neg:oklch(0.98 0.01 260/.055)}
+.sec-white{background-color:var(--paper);background-image:
+  linear-gradient(to bottom,var(--tint) 0,var(--paper) 220px),
+  linear-gradient(var(--sheet-edge),var(--sheet-edge)),linear-gradient(var(--sheet-edge),var(--sheet-edge));
+  background-size:auto,1px 100%,1px 100%;background-position:0 0,11px 0,calc(100% - 11px) 0;background-repeat:no-repeat}
+.sec-tint{background-color:var(--tint);background-image:
+  linear-gradient(var(--sheet-edge),var(--sheet-edge)),linear-gradient(var(--sheet-edge),var(--sheet-edge)),
+  repeating-linear-gradient(to bottom,transparent 0 94px,var(--blind-k) 94px 95px),
+  repeating-linear-gradient(to bottom,transparent 0 18px,var(--blind) 18px 19px);
+  background-size:1px 100%,1px 100%,auto,auto;background-position:11px 0,calc(100% - 11px) 0,0 0,0 0;background-repeat:no-repeat,no-repeat,repeat,repeat}
+.sec-dark{background-color:var(--deep);background-image:
+  radial-gradient(90% 60% at 100% 0,oklch(0.42 0.12 258/.45),transparent 70%),
+  repeating-linear-gradient(to bottom,transparent 0 94px,var(--sheet-neg) 94px 95px)}
+.hero-art{background-image:
+  radial-gradient(70% 55% at 50% 38%,oklch(0.43 0.12 258/.75),transparent 72%),
+  repeating-linear-gradient(to bottom,transparent 0 94px,var(--sheet-neg) 94px 95px)}
+.hero-text{background-image:linear-gradient(to bottom,var(--paper) 55%,var(--tint) 100%)}
+.field.mint{background-image:linear-gradient(160deg,oklch(0.93 0.11 163.5),var(--accent) 65%)}
+.molecule .half:not(.field){background-image:linear-gradient(to right,transparent,oklch(1 0 0/.55))}
+footer{background-image:linear-gradient(to bottom,oklch(0.34 0.11 258),var(--deep) 260px)}
+.table-scroll{background:var(--card)}
+@media print{.sec-white,.sec-tint,.sec-dark,.hero-art,.hero-text{background-image:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="concept-note">Independent design concept. Not affiliated with Actuate Therapeutics, Inc. Official investor relations: <a href="https://actuatetherapeutics.com/investors/" target="_blank" rel="noopener">actuatetherapeutics.com/investors</a></div>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#hero"><span class="nav-logo"><img src="img/logo.png" alt="Actuate Therapeutics" width="600" height="174"></span><span class="nav-tick">Nasdaq: ACTU</span></a>
+    <nav aria-label="Primary">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#science">Science</a></li>
+        <li><a href="#pancreatic">Phase 2</a></li>
+        <li><a href="#oral">Oral tablet</a></li>
+        <li><a href="#pipeline">Pipeline</a></li>
+        <li><a href="#investors">Investors</a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001652935&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings</a></li>
+        <li><a class="btn btn-primary" href="https://actuatetherapeutics.com/wp-content/uploads/2024/09/ACTU-Corporate_Presentation-110226.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=actuatetherapeutics-ir-2026-12&amp;utm_content=nav" target="_blank" rel="noopener">Presentation <span class="arw" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" id="hero">
+  <div class="hero-text">
+    <div class="hero-in">
+      <span class="eyebrow">Nasdaq: ACTU &middot; Clinical-stage oncology</span>
+      <h1>A pipeline in a molecule for <span class="nw">difficult-to-treat</span> cancers</h1>
+      <p class="lead">Actuate is developing elraglusib, a GSK-3&beta; inhibitor. In a randomized Phase 2 trial in first-line metastatic pancreatic cancer, adding it to chemotherapy met the primary endpoint of median overall survival.<sup class="fn"><a href="#fn-1" id="fr-1">1</a></sup></p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://actuatetherapeutics.com/wp-content/uploads/2024/09/ACTU-Corporate_Presentation-110226.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=actuatetherapeutics-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="https://www.sec.gov/Archives/edgar/data/1652935/000168316826008697/actuate_i10q-093026.htm" target="_blank" rel="noopener">Explore Quarterly Results</a>
+      </div>
+      <dl class="proof">
+        <div><dt>alive at 12 months, vs 22.3% on chemotherapy alone</dt><dd>44.4<small>%</small></dd><dd class="when">Phase 2, data cut Nov 22, 2025</dd></div>
+        <div><dt>median overall survival, vs 7.2 months on chemotherapy alone</dt><dd>10.1<small> mo</small></dd><dd class="when">HR 0.62, p=0.02</dd></div>
+        <div><dt>patients treated with intravenous elraglusib</dt><dd>500<small>+</small></dd><dd class="when">10-Q, Sep 30, 2026</dd></div>
+      </dl>
+    </div>
+  </div>
+  <figure class="hero-art">
+    <svg id="hero-motif" viewBox="0 0 480 520" role="img" aria-label="Mechanism drawing: elraglusib docks on the GSK-3 beta enzyme, tumor survival signals are reduced, and immune cells including CD8 positive T cells and natural killer cells are activated">
+      <g class="lattice" aria-hidden="true">
+        <path d="M30 60l22-13 22 13v26l-22 13-22-13z"/><path d="M74 86l22-13 22 13v26l-22 13-22-13z"/>
+        <path d="M398 196l22-13 22 13v26l-22 13-22-13z"/><path d="M398 248l22-13 22 13v26l-22 13-22-13z"/><path d="M354 222l22-13 22 13v26l-22 13-22-13z"/>
+        <path d="M38 210l22-13 22 13v26l-22 13-22-13z"/>
+      </g>
+      <g class="quiet motif-quiet">
+        <path class="ln" d="M190 284L120 352"/>
+        <path class="bar" d="M142 304L168 331"/>
+        <circle cx="112" cy="470" r="34"/>
+        <text x="112" y="396">Tumor survival</text>
+        <text x="112" y="420">signals</text>
+        <text class="sm" x="112" y="476">NF-&kappa;B</text>
+      </g>
+      <g class="live">
+        <path class="ln motif-flow" d="M290 284L360 352"/>
+        <text x="362" y="396">Immune</text>
+        <text x="362" y="420">activation</text>
+        <circle class="motif-pulse" cx="322" cy="470" r="34"/>
+        <circle class="motif-pulse b" cx="408" cy="470" r="34"/>
+        <text class="sm on" x="322" y="476">CD8+</text>
+        <text class="sm on" x="408" y="476">NK</text>
+      </g>
+      <g class="enzyme">
+        <path d="M152 208l44-76h88l44 76-44 76h-88z"/>
+        <text x="240" y="222">GSK-3&beta;</text>
+        <text class="sm" x="240" y="249">enzyme</text>
+      </g>
+      <g class="motif-dock">
+        <path class="drug" d="M176 82l32-55h64l32 55-32 55h-64z"/>
+        <text class="drug-t" x="240" y="89">elraglusib</text>
+      </g>
+    </svg>
+    <figcaption>Illustration of the mechanism as the company describes it.<sup class="fn"><a href="#fn-2" id="fr-2">2</a></sup></figcaption>
+  </figure>
+</section>
+
+<section class="sec-tint molecule" id="science">
+  <div class="split">
+    <div class="half">
+      <div class="half-in left">
+        <div class="sec-no reveal"><span>1</span><b>The molecule</b></div>
+        <h2 class="reveal">One enzyme target, several routes into a tumor</h2>
+        <p class="reveal">GSK-3&beta; is an enzyme that sits at the junction of signalling pathways, including pathways driven by cancer genes, that help tumor cells survive, grow, migrate and invade. Elraglusib is a small molecule designed to enter cancer cells and block it. There are no approved high-affinity GSK-3&beta; inhibitors, and Actuate believes elraglusib is one of the most advanced in clinical development.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+        <ol class="mech reveal">
+          <li><b>Immune modulation,</b> with inhibition supporting the expansion and activation of T cells and natural killer cells</li>
+          <li><b>Less tumor cell proliferation</b></li>
+          <li><b>Less tumor fibrosis</b></li>
+          <li><b>Less immune evasion</b></li>
+          <li><b>More apoptosis</b> and disrupted DNA damage repair</li>
+          <li><b>Inhibition of epithelial-mesenchymal transition</b></li>
+        </ol>
+        <p class="small reveal">These are the mechanisms through which the company says GSK-3&beta; inhibition may act; which of them apply can differ by cancer type.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+      </div>
+    </div>
+    <div class="half field mint">
+      <div class="half-in right">
+        <p class="giant reveal">500+</p>
+        <p class="giant-l reveal">patients treated with elraglusib given by intravenous injection in Phase 1 and Phase 2 studies<sup class="fn"><a href="#fn-1">1</a></sup></p>
+        <dl class="facts reveal">
+          <div><dt>Discovery</dt><dd>Developed through a collaboration between the University of Illinois Chicago and Northwestern University, and licensed exclusively to Actuate<sup class="fn"><a href="#fn-1">1</a></sup></dd></div>
+          <div><dt>Breadth</dt><dd>Animal, clinical and AI-based computational work points to possible roles in pancreatic, melanoma, lung, colorectal, breast, renal and ovarian cancers, leukemias, lymphomas and pediatric tumors<sup class="fn"><a href="#fn-1">1</a></sup></dd></div>
+          <div><dt>Portfolio</dt><dd>119 issued patents and pending applications owned or licensed as of December 31, 2025<sup class="fn"><a href="#fn-2">2</a></sup></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-dark p2" id="pancreatic">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="sec-no reveal"><span>2</span><b>Phase 2 results</b></div>
+        <h2 class="reveal">Longer survival in first-line metastatic pancreatic cancer</h2>
+      </div>
+      <p class="reveal">The randomized, controlled study (Actuate-1801 Part 3B) enrolled 286 patients who had not yet received systemic treatment for metastatic disease. It compared elraglusib plus gemcitabine and nab-paclitaxel (GnP) with GnP alone, and met its primary endpoint of median overall survival.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+    </div>
+    <div class="p2-grid">
+      <figure class="km reveal" data-viz>
+        <figcaption><span class="key on"><i></i>Elraglusib + GnP</span><span class="key"><i></i>GnP alone</span></figcaption>
+        <div class="grp">
+          <h3>Median overall survival, months</h3>
+          <p class="bar on"><i style="--w:.842"></i><b>10.1</b></p>
+          <p class="bar"><i style="--w:.6"></i><b>7.2</b></p>
+        </div>
+        <div class="grp">
+          <h3>Alive at 12 months</h3>
+          <p class="bar on"><i style="--w:.74"></i><b>44.4%</b></p>
+          <p class="bar"><i style="--w:.372"></i><b>22.3%</b></p>
+        </div>
+        <div class="grp">
+          <h3>Alive at 24 months</h3>
+          <p class="bar on"><i style="--w:.215"></i><b>12.9%</b></p>
+          <p class="bar"><i style="--w:.0433"></i><b>2.6%</b></p>
+        </div>
+        <p class="src-note">233-patient modified intent-to-treat population (155 on once-weekly elraglusib plus GnP, 78 on GnP). Data cut November 22, 2025, presented at ASCO GI in January 2026. Hazard ratio 0.62, p=0.02 for median overall survival. Bar lengths: months on a 0 to 12 scale, survival rates on a 0 to 60% scale.<sup class="fn"><a href="#fn-1">1</a></sup><sup class="fn"><a href="#fn-3">3</a></sup><sup class="fn"><a href="#fn-4">4</a></sup></p>
+      </figure>
+      <ul class="findings">
+        <li class="reveal"><h3>Published in Nature Medicine</h3><p>The peer-reviewed paper appeared in April 2026. Of 286 patients enrolled at 60 global sites, efficacy was analysed in 233: 155 on once-weekly elraglusib plus GnP and 78 on GnP.<sup class="fn"><a href="#fn-4" id="fr-4">4</a></sup><sup class="fn"><a href="#fn-3">3</a></sup></p></li>
+        <li class="reveal"><h3>Liver metastases</h3><p>Median survival was 8.3 vs 6.6 months (HR 0.62, p=0.008) and 1-year survival 39.2% vs 15.2% in this poor-prognosis group, at the publication&rsquo;s data cut.<sup class="fn"><a href="#fn-4">4</a></sup></p></li>
+        <li class="reveal"><h3>KRAS wild-type, post-hoc</h3><p>In an analysis run after the trial, median survival was 16.9 vs 10.1 months (p&lt;0.001) in patients whose tumors had no KRAS mutation.<sup class="fn"><a href="#fn-6" id="fr-6">6</a></sup></p></li>
+        <li class="reveal"><h3>Safety</h3><p>Described as generally manageable. The most common Grade 3 or higher adverse events, elraglusib arm vs GnP alone, were neutropenia (52.3% vs 30.8%), anemia (25.2% vs 29.5%) and fatigue (16.8% vs 5.1%); visual changes seen with elraglusib were mild to moderate, transient and reversible.<sup class="fn"><a href="#fn-4">4</a></sup></p></li>
+      </ul>
+    </div>
+    <p class="also reveal">A separate investigator-led Phase 2 at Mass General Brigham tested elraglusib with FOLFIRINOX, with and without losartan, in untreated metastatic pancreatic cancer. In this exploratory study of 49 enrolled patients, each elraglusib arm reported median overall survival of 9.8 months, against 7.7 months with FOLFIRINOX alone.<sup class="fn"><a href="#fn-6">6</a></sup><sup class="fn"><a href="#fn-2">2</a></sup></p>
+  </div>
+</section>
+
+<section class="sec-white oral" id="oral">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="sec-no reveal"><span>3</span><b>Elraglusib Oral Tablet</b></div>
+        <h2 class="reveal">Next into the clinic: a tablet taken every day</h2>
+      </div>
+      <p class="reveal">The intravenous drug was given once or twice a week. The tablet is designed for daily dosing, to hold exposure and GSK-3 inhibition steady. A planned Phase 1/2 trial is to begin in the first quarter of 2027, starting with refractory metastatic melanoma as a single agent, with potential to expand to non-small cell lung, colorectal and pancreatic cancers.<sup class="fn"><a href="#fn-10" id="fr-10">10</a></sup><sup class="fn"><a href="#fn-5" id="fr-5">5</a></sup> Running the trial is subject to additional funding.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+    </div>
+    <ol class="track reveal">
+      <li class="done"><time>May 2026</time><span>FDA clears the IND for the Phase 1/2 study<sup class="fn"><a href="#fn-5">5</a></sup></span></li>
+      <li class="done"><time>Nov 2, 2026</time><span>US Notice of Allowance for tablet composition claims<sup class="fn"><a href="#fn-9" id="fr-9">9</a></sup></span></li>
+      <li class="done"><time>Nov 18, 2026</time><span>First in vivo efficacy study of daily oral elraglusib (mice), at ENA 2026<sup class="fn"><a href="#fn-10">10</a></sup></span></li>
+      <li class="done"><time>Dec 10, 2026</time><span>European Patent Office Intention to Grant; protection to 2043 expected once granted and validated<sup class="fn"><a href="#fn-11" id="fr-11">11</a></sup></span></li>
+      <li class="next"><time>Q1 2027</time><span>Phase 1/2 start, planned, subject to funding<sup class="fn"><a href="#fn-11">11</a></sup><sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+    </ol>
+    <div class="trio">
+      <div class="reveal">
+        <p class="num">210<small>ng/ml</small></p>
+        <h3>The exposure to reach</h3>
+        <p>In the Phase 2 analysis, patients whose average blood level exceeded this mark did significantly better (HR 0.48). About 60% on weekly dosing reached it, against about 85% on twice-weekly dosing. The company&rsquo;s modelling suggests one to two 250 mg tablets a day may get adults there.<sup class="fn"><a href="#fn-3" id="fr-3">3</a></sup></p>
+      </div>
+      <div class="reveal" style="--d:.08s">
+        <p class="num">77<small>%</small></p>
+        <h3>Tumor growth inhibition in mice</h3>
+        <p>Preclinical: in an aggressive melanoma model, the tablet&rsquo;s active component alone inhibited tumor growth by 77% dosed twice daily and 50% once daily, with more cytotoxic T cells and natural killer cells in the tumors.<sup class="fn"><a href="#fn-10">10</a></sup></p>
+      </div>
+      <div class="reveal" style="--d:.16s">
+        <p class="num">20<small>of</small>20</p>
+        <h3>With RAS inhibitors, in cell lines</h3>
+        <p>Pancreatic cancer models showing synergistic or additive activity with elraglusib plus zoldonrasib, and 4 of 4 with daraxonrasib. In vitro work with investigators at Northwestern University and the Mayo Clinic.<sup class="fn"><a href="#fn-8" id="fr-8">8</a></sup><sup class="fn"><a href="#fn-3">3</a></sup></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-tint pipe" id="pipeline">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="sec-no reveal"><span>4</span><b>Programs</b></div>
+        <h2 class="reveal">Where elraglusib is being studied</h2>
+      </div>
+      <p class="reveal">Company studies, a platform trial run by the Cancer Research UK Clinical Trials Unit at the University of Birmingham, and investigator-led trials. Further studies depend on additional funding.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+    </div>
+    <div class="table-scroll reveal">
+      <table class="fin pipe-t">
+        <thead><tr><th scope="col">Setting</th><th scope="col">Regimen</th><th scope="col">Furthest phase</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">First-line metastatic pancreatic cancer</th><td>Injection + gemcitabine and nab-paclitaxel</td><td><span class="stage s2" aria-hidden="true"><i></i><i></i><i></i></span>Phase 2</td><td>Primary endpoint met; EMA guidance obtained for an intravenous registration study design; FDA and EMA input on a tablet study to follow<sup class="fn"><a href="#fn-5">5</a></sup></td></tr>
+          <tr><th scope="row">Advanced solid tumors, melanoma first</th><td>Oral tablet, single agent</td><td><span class="stage s0" aria-hidden="true"><i></i><i></i><i></i></span>IND cleared</td><td>Phase 1/2 planned Q1 2027, subject to additional funding<sup class="fn"><a href="#fn-5">5</a></sup><sup class="fn"><a href="#fn-10">10</a></sup><sup class="fn"><a href="#fn-11">11</a></sup><sup class="fn"><a href="#fn-1">1</a></sup></td></tr>
+          <tr><th scope="row">Relapsed or refractory neuroblastoma</th><td>Injection + dinutuximab beta and chemotherapy</td><td><span class="stage s1" aria-hidden="true"><i></i><i></i><i></i></span>Phase 1</td><td>Initial agreement for the BEACON2 platform trial; first patient targeted for first half 2027, subject to additional funding<sup class="fn"><a href="#fn-7" id="fr-7">7</a></sup><sup class="fn"><a href="#fn-3">3</a></sup><sup class="fn"><a href="#fn-1">1</a></sup></td></tr>
+          <tr><th scope="row">Relapsed or refractory Ewing sarcoma</th><td>Injection + cyclophosphamide and topotecan</td><td><span class="stage s1" aria-hidden="true"><i></i><i></i><i></i></span>Phase 1</td><td>Further development pending funding<sup class="fn"><a href="#fn-1">1</a></sup></td></tr>
+          <tr><th scope="row">Front-line pancreatic cancer, UPMC Hillman (investigator-led)</th><td>With retifanlimab and modified FOLFIRINOX</td><td><span class="stage s1" aria-hidden="true"><i></i><i></i><i></i></span>Phase 1b</td><td>Opened August 2025, up to 12 patients<sup class="fn"><a href="#fn-2">2</a></sup></td></tr>
+          <tr><th scope="row">Untreated metastatic pancreatic cancer, Mass General (investigator-led)</th><td>With FOLFIRINOX and losartan</td><td><span class="stage s2" aria-hidden="true"><i></i><i></i><i></i></span>Phase 2</td><td>Data presented at ASCO 2026<sup class="fn"><a href="#fn-6">6</a></sup></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <dl class="desig reveal">
+      <div><dt>Fast Track</dt><dd>Pancreatic cancer (FDA)</dd></div>
+      <div><dt>Orphan Drug</dt><dd>Pancreatic cancer, glioblastoma, neuroblastoma and soft tissue sarcomas (FDA)</dd></div>
+      <div><dt>Rare Pediatric Disease</dt><dd>Ewing sarcoma and neuroblastoma (FDA)</dd></div>
+      <div><dt>Orphan medicinal product</dt><dd>Sarcoma (European Medicines Agency)</dd></div>
+    </dl>
+    <p class="small">Designations do not mean approval and do not guarantee a faster review.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+  </div>
+</section>
+
+<section class="sec-dark peds" id="pediatric">
+  <div class="split">
+    <div class="half field mint">
+      <div class="half-in left">
+        <p class="giant reveal">10<small>of</small>19</p>
+        <p class="giant-l reveal">patients with relapsed or refractory Ewing sarcoma or neuroblastoma had a clinical response or disease control on elraglusib with cyclophosphamide and topotecan, in the Phase 1 portion of Actuate-1902, including 3 objective responses (2 complete, 1 partial)<sup class="fn"><a href="#fn-2">2</a></sup><sup class="fn"><a href="#fn-3">3</a></sup></p>
+      </div>
+    </div>
+    <div class="half">
+      <div class="half-in right">
+        <div class="sec-no reveal"><span>5</span><b>Pediatric cancers</b></div>
+        <h2 class="reveal">Responses in young patients with few options left</h2>
+        <ul class="cases">
+          <li class="reveal">An Ewing sarcoma patient with four prior treatments had a complete response, seen on the first scan at week 9.<sup class="fn"><a href="#fn-2">2</a></sup><sup class="fn"><a href="#fn-3">3</a></sup></li>
+          <li class="reveal">An Ewing sarcoma patient with six prior treatments had a complete metabolic response, with a 60% reduction in a lung lesion.<sup class="fn"><a href="#fn-2">2</a></sup></li>
+          <li class="reveal">A heavily pretreated neuroblastoma patient with a high-risk molecular profile reached a complete bone marrow response by cycle 9.<sup class="fn"><a href="#fn-7">7</a></sup></li>
+        </ul>
+        <p class="reveal">About 600 to 800 children in the United States are diagnosed with neuroblastoma each year, and about 200 children and adolescents with Ewing sarcoma.<sup class="fn"><a href="#fn-2">2</a></sup> If elraglusib is approved for either disease, Actuate may be eligible for a Priority Review Voucher, which it could use or sell.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-white team" id="team">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="sec-no reveal"><span>6</span><b>People</b></div>
+        <h2 class="reveal">Led by its founder and scientific co-founder</h2>
+      </div>
+      <p class="reveal">Daniel Schmitt founded the company and has been chief executive since March 2015. He and Dr. Andrew Mazar, scientific co-founder and chief operating officer, bring more than 60 years of combined experience in biotechnology management and healthcare investing.<sup class="fn"><a href="#fn-2">2</a></sup><sup class="fn"><a href="#fn-13">13</a></sup></p>
+    </div>
+    <ul class="people">
+      <li class="reveal"><img src="img/schmitt.jpg" width="272" height="257" alt="Daniel M. Schmitt"><h3>Daniel M. Schmitt</h3><p>President and Chief Executive Officer</p></li>
+      <li class="reveal" style="--d:.06s"><img src="img/mazar.jpg" width="272" height="257" alt="Andrew P. Mazar"><h3>Andrew P. Mazar, Ph.D.</h3><p>Chief Operating Officer</p></li>
+      <li class="reveal" style="--d:.12s"><img src="img/lytle.jpg" width="272" height="257" alt="Paul Lytle"><h3>Paul Lytle</h3><p>Chief Financial Officer</p></li>
+      <li class="reveal" style="--d:.18s"><img src="img/dorr.jpg" width="272" height="257" alt="Andrew Dorr"><h3>Andrew Dorr, M.D.</h3><p>Vice President, Clinical Development</p></li>
+      <li class="reveal" style="--d:.24s"><img src="img/ugolkov.jpg" width="272" height="257" alt="Andrey Ugolkov"><h3>Andrey Ugolkov, M.D., Ph.D.</h3><p>Senior Director, Clinical Science</p></li>
+    </ul>
+    <div class="boards">
+      <div class="reveal">
+        <h3>Board of directors<sup class="fn"><a href="#fn-13">13</a></sup></h3>
+        <ul class="ruled">
+          <li><b>Aaron G.L. Fletcher, Ph.D.</b> Chair; founder of Bios Research</li>
+          <li><b>Daniel M. Schmitt</b> President and Chief Executive Officer</li>
+          <li><b>Martin H. Huber, M.D.</b> Former chief executive of Mersana Therapeutics; joined May 2026<sup class="fn"><a href="#fn-5">5</a></sup></li>
+          <li><b>Jason Keyes</b> Chief Financial Officer of BlossomHill Therapeutics</li>
+          <li><b>Amy Ronneberg</b> Chief Executive Officer of NMDP</li>
+          <li><b>Roger Sawhney, M.D.</b> Chief Business Officer of Regor Pharmaceuticals and Neuvogen</li>
+          <li><b>Todd Thomson</b> Former Chief Financial Officer of Citigroup</li>
+          <li><b>Dan Zabrowski, Ph.D.</b> Formerly Roche, including global head of regulatory affairs<sup class="fn"><a href="#fn-13" id="fr-13">13</a></sup></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <h3>Scientific advisory board</h3>
+        <p class="sab">Dr. Roger Cohen, Dr. Lee Ellis, Dr. John Marshall, Dr. Daniel Billadeau and Dr. Patricia LoRusso, as listed on the company website.<sup class="fn"><a href="#fn-14" id="fr-14">14</a></sup></p>
+        <blockquote>
+          <p>&ldquo;With allowances now in hand from both the USPTO and the EPO, we have secured protection on both sides of the Atlantic, extending into 2043 in Europe and covering both the manufacturing processes and the formulation itself.&rdquo;</p>
+          <p class="by">Daniel Schmitt, December 10, 2026<sup class="fn"><a href="#fn-11">11</a></sup></p>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-tint invest" id="investors">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="sec-no reveal"><span>7</span><b>Investor information</b></div>
+        <h2 class="reveal">Presentation, filings, results and company news</h2>
+      </div>
+      <p class="reveal">Actuate&rsquo;s shares trade under ACTU. Nasdaq approved their move from the Global Market to the Capital Market, effective December 11, 2026.<sup class="fn"><a href="#fn-12" id="fr-12">12</a></sup></p>
+    </div>
+    <ul class="docs reveal">
+      <li><a class="doc" href="https://actuatetherapeutics.com/wp-content/uploads/2024/09/ACTU-Corporate_Presentation-110226.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=actuatetherapeutics-ir-2026-12&amp;utm_content=documents" target="_blank" rel="noopener"><b>Corporate presentation</b><span>November 2026, PDF</span></a></li>
+      <li><a class="doc" href="https://www.sec.gov/Archives/edgar/data/1652935/000168316826008697/actuate_i10q-093026.htm" target="_blank" rel="noopener"><b>Quarterly report</b><span>10-Q, September 30, 2026</span></a></li>
+      <li><a class="doc" href="https://www.sec.gov/Archives/edgar/data/1652935/000168316826002257/actuate_i10k-123125.htm" target="_blank" rel="noopener"><b>Annual report</b><span>10-K for 2025</span></a></li>
+      <li><a class="doc" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001652935&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener"><b>All SEC filings</b><span>EDGAR, CIK 0001652935</span></a></li>
+    </ul>
+    <div class="inv-grid">
+      <div>
+        <h3 class="reveal">Financial results</h3>
+        <div class="table-scroll reveal">
+          <table class="fin money">
+            <caption>US dollars in thousands, unaudited</caption>
+            <thead><tr><th scope="col">&nbsp;</th><th scope="col">Q3 2026</th><th scope="col">Q3 2025</th><th scope="col">9M 2026</th><th scope="col">9M 2025</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Research and development</th><td class="num">1,812</td><td class="num">2,178</td><td class="num">6,444</td><td class="num">8,163</td></tr>
+              <tr><th scope="row">General and administrative</th><td class="num">1,627</td><td class="num">3,294</td><td class="num">7,608</td><td class="num">9,644</td></tr>
+              <tr><th scope="row">Net loss</th><td class="num">3,421</td><td class="num">5,407</td><td class="num">13,913</td><td class="num">17,674</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="ruled money-notes reveal">
+          <li><b>$2.1M</b> cash and cash equivalents at September 30, 2026; no product revenue to date<sup class="fn"><a href="#fn-1">1</a></sup></li>
+          <li><b>$11.8M</b> net proceeds from the October 2026 public offering, after underwriting discounts and commissions and before other offering expenses<sup class="fn"><a href="#fn-1">1</a></sup></li>
+          <li><b>60.4M</b> shares outstanding as of November 13, 2026<sup class="fn"><a href="#fn-1">1</a></sup></li>
+        </ul>
+        <p class="small reveal">The 10-Q states that cash on hand, including the October offering, will not be sufficient to fund at least one year of operations without additional capital.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      </div>
+      <div>
+        <h3 class="reveal">News</h3>
+        <ul class="news">
+          <li class="reveal"><time datetime="2026-12-10">December 10, 2026</time><a href="https://actuatetherapeutics.com/press_releases/actuate-therapeutics-receives-intention-to-grant-from-european-patent-office-for-elraglusib-oral-tablet/" target="_blank" rel="noopener">Actuate Therapeutics Receives Intention to Grant from European Patent Office for Elraglusib Oral Tablet</a></li>
+          <li class="reveal"><time datetime="2026-11-18">November 18, 2026</time><a href="https://actuatetherapeutics.com/press_releases/actuate-therapeutics-reports-positive-monotherapy-data-in-aggressive-melanoma-preclinical-model-with-daily-dosing-of-elraglusib-oral-tablet-at-ena-2026/" target="_blank" rel="noopener">Actuate Therapeutics Reports Positive Monotherapy Data in Aggressive Melanoma Preclinical Model with Daily Dosing of Elraglusib Oral Tablet at ENA 2026</a></li>
+          <li class="reveal"><time datetime="2026-11-02">November 2, 2026</time><a href="https://actuatetherapeutics.com/press_releases/actuate-therapeutics-receives-u-s-notice-of-allowance-for-patent-covering-elraglusib-oral-tablets/" target="_blank" rel="noopener">Actuate Therapeutics Receives U.S. Notice of Allowance for Patent Covering Elraglusib Oral Tablets</a></li>
+          <li class="reveal"><time datetime="2026-10-27">October 27, 2026</time><a href="https://actuatetherapeutics.com/press_releases/actuate-therapeutics-announces-pricing-of-11-0-million-underwritten-public-offering/" target="_blank" rel="noopener">Actuate Therapeutics Announces Pricing of $11.0 Million Underwritten Public Offering</a></li>
+          <li class="reveal"><time datetime="2026-06-09">June 9, 2026</time><a href="https://actuatetherapeutics.com/press_releases/actuate-therapeutics-elraglusib-selected-for-evaluation-in-beacon2-trial-for-high-risk-pediatric-neuroblastoma/" target="_blank" rel="noopener">Actuate Therapeutics&rsquo; Elraglusib Selected for Evaluation in BEACON2 Trial for High-Risk Pediatric Neuroblastoma</a></li>
+          <li class="reveal"><time datetime="2026-04-14">April 14, 2026</time><a href="https://actuatetherapeutics.com/press_releases/actuate-therapeutics-announces-nature-medicine-publication-of-clinical-trial-results-showing-doubling-of-the-rate-of-survival-with-elraglusib-plus-chemotherapy-in-previously-untreated-metastatic-pancr/" target="_blank" rel="noopener">Actuate Therapeutics Announces Nature Medicine Publication of Clinical Trial Results Showing Doubling of the Rate of Survival with Elraglusib Plus Chemotherapy in Previously Untreated Metastatic Pancreatic Ductal Adenocarcinoma</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="reach">
+      <div class="reveal">
+        <h3>Investor alerts</h3>
+        <p>Sign up by email on the company&rsquo;s investor page.</p>
+        <a class="btn btn-primary" href="https://actuatetherapeutics.com/investors/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=actuatetherapeutics-ir-2026-12&amp;utm_content=alerts" target="_blank" rel="noopener">Sign Up for Investor Alerts</a>
+      </div>
+      <div class="reveal">
+        <h3>Investor relations contact</h3>
+        <p>Mike Moyer, LifeSci Advisors<br><a href="mailto:mmoyer@lifesciadvisors.com">mmoyer@lifesciadvisors.com</a><br><a href="tel:+16173084306">617-308-4306</a><sup class="fn"><a href="#fn-14">14</a></sup></p>
+      </div>
+      <div class="reveal">
+        <h3>Company</h3>
+        <p>1751 River Run, Suite 400<br>Fort Worth, TX 76107<br><a href="mailto:info@actuatetherapeutics.com">info@actuatetherapeutics.com</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+<div class="src-block">
+<h2 class="src-h">Sources</h2>
+<ol class="sources">
+<li id="fn-1"><a href="https://www.sec.gov/Archives/edgar/data/1652935/000168316826008697/actuate_i10q-093026.htm" target="_blank" rel="noopener">Form 10-Q for the quarter ended September 30, 2026, filed November 13, 2026</a> <a class="back" href="#fr-1" aria-label="Back to text, note 1">&#8593;</a></li>
+<li id="fn-2"><a href="https://www.sec.gov/Archives/edgar/data/1652935/000168316826002257/actuate_i10k-123125.htm" target="_blank" rel="noopener">Form 10-K for the year ended December 31, 2025, filed March 26, 2026</a> <a class="back" href="#fr-2" aria-label="Back to text, note 2">&#8593;</a></li>
+<li id="fn-3"><a href="https://actuatetherapeutics.com/wp-content/uploads/2024/09/ACTU-Corporate_Presentation-110226.pdf" target="_blank" rel="noopener">Corporate Overview presentation, November 2026</a> <a class="back" href="#fr-3" aria-label="Back to text, note 3">&#8593;</a></li>
+<li id="fn-4"><a href="https://actuatetherapeutics.com/press_releases/actuate-therapeutics-announces-nature-medicine-publication-of-clinical-trial-results-showing-doubling-of-the-rate-of-survival-with-elraglusib-plus-chemotherapy-in-previously-untreated-metastatic-pancr/" target="_blank" rel="noopener">Release, April 14, 2026: Nature Medicine publication of the randomized Phase 2 results</a> <a class="back" href="#fr-4" aria-label="Back to text, note 4">&#8593;</a></li>
+<li id="fn-5"><a href="https://actuatetherapeutics.com/press_releases/actuate-therapeutics-announces-fda-clearance-of-ind-for-oral-elraglusib-and-strategic-initiatives-to-advance-the-elraglusib-development-program/" target="_blank" rel="noopener">Release, May 11, 2026: FDA clearance of the IND for oral elraglusib (its 2026 start timing has since moved to Q1 2027)</a> <a class="back" href="#fr-5" aria-label="Back to text, note 5">&#8593;</a></li>
+<li id="fn-6"><a href="https://actuatetherapeutics.com/press_releases/actuate-therapeutics-announces-asco-poster-presentations-demonstrating-compelling-clinical-and-biomarker-data-for-elraglusib-in-first-line-metastatic-pancreatic-cancer/" target="_blank" rel="noopener">Release, June 1, 2026: ASCO poster presentations</a> <a class="back" href="#fr-6" aria-label="Back to text, note 6">&#8593;</a></li>
+<li id="fn-7"><a href="https://actuatetherapeutics.com/press_releases/actuate-therapeutics-elraglusib-selected-for-evaluation-in-beacon2-trial-for-high-risk-pediatric-neuroblastoma/" target="_blank" rel="noopener">Release, June 9, 2026: elraglusib selected for the BEACON2 trial</a> <a class="back" href="#fr-7" aria-label="Back to text, note 7">&#8593;</a></li>
+<li id="fn-8"><a href="https://actuatetherapeutics.com/press_releases/actuate-announces-promising-preclinical-data-showing-synergistic-activity-of-elraglusib-in-combination-with-ras-inhibitors-zoldonrasib-and-daraxonrasib/" target="_blank" rel="noopener">Release, September 9, 2026: preclinical data with RAS inhibitors</a> <a class="back" href="#fr-8" aria-label="Back to text, note 8">&#8593;</a></li>
+<li id="fn-9"><a href="https://actuatetherapeutics.com/press_releases/actuate-therapeutics-receives-u-s-notice-of-allowance-for-patent-covering-elraglusib-oral-tablets/" target="_blank" rel="noopener">Release, November 2, 2026: U.S. Notice of Allowance for the oral tablet patent application</a> <a class="back" href="#fr-9" aria-label="Back to text, note 9">&#8593;</a></li>
+<li id="fn-10"><a href="https://actuatetherapeutics.com/press_releases/actuate-therapeutics-reports-positive-monotherapy-data-in-aggressive-melanoma-preclinical-model-with-daily-dosing-of-elraglusib-oral-tablet-at-ena-2026/" target="_blank" rel="noopener">Release, November 18, 2026: oral elraglusib melanoma data at ENA 2026</a> <a class="back" href="#fr-10" aria-label="Back to text, note 10">&#8593;</a></li>
+<li id="fn-11"><a href="https://actuatetherapeutics.com/press_releases/actuate-therapeutics-receives-intention-to-grant-from-european-patent-office-for-elraglusib-oral-tablet/" target="_blank" rel="noopener">Release, December 10, 2026: European Patent Office Intention to Grant</a> <a class="back" href="#fr-11" aria-label="Back to text, note 11">&#8593;</a></li>
+<li id="fn-12"><a href="https://www.sec.gov/Archives/edgar/data/1652935/000168316826009417/actuate_8k.htm" target="_blank" rel="noopener">Form 8-K filed December 10, 2026: transfer to the Nasdaq Capital Market</a> <a class="back" href="#fr-12" aria-label="Back to text, note 12">&#8593;</a></li>
+<li id="fn-13"><a href="https://www.sec.gov/Archives/edgar/data/1652935/000168316826002691/actuate_def14a1.htm" target="_blank" rel="noopener">Proxy statement (DEF 14A), filed April 6, 2026</a> <a class="back" href="#fr-13" aria-label="Back to text, note 13">&#8593;</a></li>
+<li id="fn-14"><a href="https://actuatetherapeutics.com/about-us/" target="_blank" rel="noopener">Company website, About Us and Investors pages, read December 31, 2026</a> <a class="back" href="#fr-14" aria-label="Back to text, note 14">&#8593;</a></li>
+</ol>
+</div>
+    <p class="fls"><b>About this page:</b> This is an independent design concept and is not the official Actuate Therapeutics investor relations website. It is not affiliated with, endorsed by, or maintained by Actuate Therapeutics, Inc. Figures were assembled from public materials at a point in time and may be outdated; verify every figure against the company's official SEC filings. For official information, visit <a href="https://actuatetherapeutics.com/investors/">actuatetherapeutics.com/investors</a>.</p>
+    <p class="fls"><b>Forward-Looking Statements:</b> This website contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding the company's ability to raise additional capital and to continue as a going concern, about which its Form 10-Q for the quarter ended September 30, 2026 says there is substantial doubt; continued listing on Nasdaq, after notice that the share price was below the $1.00 minimum bid price requirement; the timing, funding, cost and outcome of planned clinical trials and FDA and EMA feedback; whether preclinical, early clinical or post-hoc results will be predictive of later results; regulatory approval; reliance on a single product candidate and on third parties; and the grant and protection of patents. These statements involve known and unknown risks, uncertainties, and other factors that may cause actual results to differ materially from those expressed or implied. We undertake no obligation to update any forward-looking statements except as required by law. See the company's SEC filings, including its most recent 10-K and 10-Q, for a full discussion of risk factors.</p>
+    <p class="market-note">Market data, where shown, is delayed at least 15 minutes and provided for this concept only. Real-time quotes and official figures are available through the company's investor relations site and SEC filings. This page shows no share quote. Figures are from Actuate's Form 10-K for 2025, its Form 10-Q for the quarter ended September 30, 2026, its November 2026 corporate presentation and its releases and filings through December 10, 2026. Elraglusib is investigational and is not approved for any use. Preclinical, post-hoc and early trial results may not be predictive of later results.</p>
+  </div>
+</footer>
+
+<script>
+/* mediaconsole motion: inlined by scaffold.mjs at the end of body, identical on every page; never edit it.
+   Sets html.js, runs the ONE reveal observer (fires the mc:reveal hook), scroll-spy, hamburger aria, and the
+   #hero-motif .paused toggle (off-screen, hidden tab, [data-motif-toggle]). Null-guarded: a failure reveals everything. */
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO='IntersectionObserver' in window;
+  function fire(el,name,detail){
+    var ev;
+    try{ev=new CustomEvent(name,{bubbles:true,detail:detail})}
+    catch(x){ev=d.createEvent('CustomEvent');ev.initCustomEvent(name,true,false,detail)}
+    el.dispatchEvent(ev);
+  }
+  /* mc:reveal fires ONCE per .reveal element, bubbling, as .in lands; detail.reduced is true under reduced motion.
+     Components hook here (counters.js) instead of adding a second observer. */
+  function show(el){
+    if(el.classList.contains('in'))return;
+    el.classList.add('in');
+    fire(el,'mc:reveal',{reduced:reduce});
+  }
+  try{
+    var els=[].slice.call(d.querySelectorAll('.reveal'));
+    if(reduce||!hasIO){els.forEach(show)}
+    else{
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }catch(err){root.classList.remove('js');[].forEach.call(d.querySelectorAll('.reveal'),function(el){el.classList.add('in')})}
+  try{
+    var burger=d.querySelector('.nav-burger'),links=d.getElementById('nav-links'),nav=d.querySelector('.site-nav');
+    if(burger&&links){
+      var setOpen=function(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
+      burger.addEventListener('click',function(){setOpen(!links.classList.contains('open'))});
+      links.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))setOpen(false)});
+      d.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&links.classList.contains('open')){setOpen(false);burger.focus()}});
+    }
+    if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  }catch(err){}
+  try{
+    var na=[].slice.call(d.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+    if(na.length&&hasIO){
+      var so=new IntersectionObserver(function(en){en.forEach(function(e){
+        if(!e.isIntersecting)return;var id='#'+e.target.id;
+        na.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      na.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1));if(t)so.observe(t)});
+    }
+  }catch(err){}
+  /* hero motif pause: toggles .paused on #hero-motif (off-screen, hidden tab, or the user's [data-motif-toggle]).
+     The class is the whole contract: substrate CSS pauses every CSS animation inside it; JS motifs watch it (wave.js). */
+  try{
+    var motif=d.getElementById('hero-motif');
+    if(motif&&!reduce){
+      var hero=d.getElementById('hero')||motif,hv=true,user=false,tg=[].slice.call(d.querySelectorAll('[data-motif-toggle]'));
+      var sm=function(){var p=user||!hv||d.hidden;motif.classList.toggle('paused',p)};
+      if(hasIO)new IntersectionObserver(function(en){en.forEach(function(e){hv=e.isIntersecting});sm()},{threshold:0}).observe(hero);
+      d.addEventListener('visibilitychange',sm);
+      tg.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){user=!user;tg.forEach(function(t){t.setAttribute('aria-pressed',user?'true':'false')});sm()});
+      });
+    }
+  }catch(err){}
+})();
+</script>
+</body>
+</html>
