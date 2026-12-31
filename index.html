@@ -409,11 +409,13 @@ table.money thead th:first-child{text-align:left}
   table.money th,table.money td{padding:10px 6px}
 }
 @media (max-width:900px){
-  .news a,.reach p>a,.sources a,.footer-links a{min-height:44px;display:flex;align-items:center}
+  .news a,.sources a,.footer-links a{min-height:44px;display:flex;align-items:center}
+  .reach p>a{display:inline-block;line-height:44px}
   .sources li{position:relative;padding:0 46px 0 0}
   .sources .back{position:absolute;right:0;top:0;width:44px;justify-content:center}
   .concept-note a{display:inline-block;padding:12px 0}
 }
+main table tbody tr:last-child>th{border-bottom:none}
 @media print{.hero-art,.sec-dark,.field.mint{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 /* design pass: the trial result carries the band */
